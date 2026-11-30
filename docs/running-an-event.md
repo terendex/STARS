@@ -149,7 +149,7 @@ The tracks are listed in `ctfd-plugin/assets/playlist.json`. To use another albu
 
 ## First blood and help requests
 
-**First blood** is the first team to solve *anything* in the whole event — whoever lands the first correct answer. Exactly one team takes it. Hidden teams and admins never count, so testing can't take it.
+**First blood** is the first team to solve a **Hard** challenge (one tagged ★★★ Hard) — whoever cracks one first. Exactly one team takes it. Hidden teams and admins never count, so testing can't take it.
 
 - **On the projector page,** first blood shows at the top for 8 seconds when it happens: the team, and the challenge it solved. If you put a sound file at `ctfd-plugin/assets/first-blood.mp3`, it plays with the banner (once someone has clicked the page to turn on sound). With no file there, the banner just shows in silence.
 - **Admin Panel > Statistics** has a **First Blood** entry above Player Progression: which team took it, the player who did, the challenge, the time, and how long after the start.

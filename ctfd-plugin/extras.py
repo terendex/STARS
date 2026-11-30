@@ -1,10 +1,10 @@
 """First blood and the help queue, for the real CTF and STARS Classic.
 
-First blood: the very first solve of the whole event by a team that isn't
-hidden or banned (or a user, in users mode), so admins and test teams never
-count. Exactly one account takes it — whoever lands the first correct answer.
-The projector page announces it when it happens, and Admin Panel > Statistics
-shows it with the player who solved it.
+First blood: the first solve of a Hard challenge (one tagged "★★★ Hard") by a
+team that isn't hidden or banned (or a user, in users mode), so admins and test
+teams never count. Exactly one account takes it — whoever cracks a Hard
+challenge first. The projector page announces it when it happens, and Admin
+Panel > Statistics shows it with the player who solved it.
 
 Help queue: players press Ask for help on the challenges page, and admins see
 the requests on Admin Panel > Help Queue, oldest first. Each team has at most
@@ -17,7 +17,7 @@ import time
 
 from flask import Blueprint, jsonify, render_template, request
 
-from CTFd.models import Challenges, Solves, Submissions, Teams, Users, db
+from CTFd.models import Challenges, Solves, Submissions, Tags, Teams, Users, db
 from CTFd.utils import get_config
 from CTFd.utils.decorators import admins_only, authed_only
 from CTFd.utils.scores import get_team_standings, get_user_standings
@@ -49,12 +49,15 @@ def unix(moment):
 
 
 def first_blood():
-    """The whole event's first solve by a visible account, or None.
+    """The first solve of a Hard challenge by a visible account, or None.
 
-    First blood goes to a single account: whoever lands the first correct
-    answer of the CTF, whatever challenge it's for. Hidden and banned accounts
-    (admins, test teams) never count, so testing can't take it.
+    First blood goes to a single account: whoever is first to solve a challenge
+    tagged Hard (the "★★★ Hard" difficulty). Hidden and banned accounts (admins,
+    test teams) never count, so testing can't take it.
     """
+    hard = [row[0] for row in db.session.query(Tags.challenge_id).filter(Tags.value.like("%Hard%")).all()]
+    if not hard:
+        return None
     Account = Teams if teams_mode() else Users
     owner = Solves.team_id if teams_mode() else Solves.user_id
     row = (
@@ -62,6 +65,7 @@ def first_blood():
         .join(Account, owner == Account.id)
         .join(Challenges, Solves.challenge_id == Challenges.id)
         .filter(Account.hidden.is_(False), Account.banned.is_(False))
+        .filter(Solves.challenge_id.in_(hard))
         .order_by(Solves.date.asc(), Solves.id.asc())
         .first()
     )
