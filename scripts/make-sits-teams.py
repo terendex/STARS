@@ -163,6 +163,8 @@ with LOGINS.open("a", encoding="utf-8") as logins:
                 password = new_password()
                 user = call("POST", "/users", {"name": codename, "email": email, "password": password})
                 made.append(f"/users/{user['id']}")
+                # CTFd's user-create can ignore the email field, so set it explicitly.
+                call("PATCH", f"/users/{user['id']}", {"email": email})
                 call("POST", f"/teams/{team_id}/members", {"user_id": user["id"]})
                 if index == 0:
                     call("PATCH", f"/teams/{team_id}", {"captain_id": user["id"]})
