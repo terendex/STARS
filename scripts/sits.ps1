@@ -12,6 +12,7 @@ sits\README.md.
 
     scripts\sits.ps1 setup      # first time only: the admin and the challenges
     scripts\sits.ps1 teams 15   # makes 15 teams of 3 accounts (logins in sits\LOGINS.txt)
+    scripts\sits.ps1 roster     # adds the named teams from the submitted roster
     scripts\sits.ps1 start
     scripts\sits.ps1 stop       # keeps accounts and scores
     scripts\sits.ps1 sync       # after editing a challenge.yml in sits\challenges
@@ -21,7 +22,7 @@ Setup makes the admin the same as the real CTF's (the "Admin" entry in
 #>
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('setup', 'start', 'stop', 'sync', 'teams')]
+    [ValidateSet('setup', 'start', 'stop', 'sync', 'teams', 'roster')]
     [string]$Action,
 
     # How many teams "teams" makes.
@@ -121,6 +122,11 @@ try {
         'teams' {
             if ($Count -lt 1) { throw 'Say how many teams, for example: scripts\sits.ps1 teams 15' }
             Invoke-Compose run --rm --entrypoint python ctfcli ../scripts/make-teams.py $Count
+        }
+        'roster' {
+            # Adds the named teams from the submitted roster (scripts/make-sits-teams.py).
+            # SITS must be running: scripts\sits.ps1 start
+            Invoke-Compose run --rm --entrypoint python ctfcli ../scripts/make-sits-teams.py
         }
         'start' { Start-Sits }
         'stop' { Invoke-Compose stop }

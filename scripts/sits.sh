@@ -4,6 +4,7 @@
 #
 #   bash scripts/sits.sh setup      # first time only: the admin and the challenges
 #   bash scripts/sits.sh teams 15   # makes 15 teams of 3 accounts (logins in sits/LOGINS.txt)
+#   bash scripts/sits.sh roster     # adds the named teams from the submitted roster
 #   bash scripts/sits.sh start
 #   bash scripts/sits.sh stop       # keeps accounts and scores
 #   bash scripts/sits.sh sync       # after editing a challenge.yml in sits/challenges
@@ -68,11 +69,16 @@ case ${1:-} in
         fi
         "${COMPOSE[@]}" run --rm --entrypoint python ctfcli ../scripts/make-teams.py "$2"
         ;;
+    roster)
+        # Adds the named teams from the submitted roster (scripts/make-sits-teams.py).
+        # SITS must be running: bash scripts/sits.sh start
+        "${COMPOSE[@]}" run --rm --entrypoint python ctfcli ../scripts/make-sits-teams.py
+        ;;
     start) start_sits ;;
     stop) "${COMPOSE[@]}" stop ;;
     sync) "${COMPOSE[@]}" run --rm ctfcli challenge sync ;;
     *)
-        echo "Usage: bash scripts/sits.sh setup|teams <count>|start|stop|sync" >&2
+        echo "Usage: bash scripts/sits.sh setup|teams <count>|roster|start|stop|sync" >&2
         exit 2
         ;;
 esac
