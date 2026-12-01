@@ -67,15 +67,15 @@ ROSTER = [
         ("A",               "Oblero, Antonio",            "24100008"),
         ("M",               "Lomboy, Marc Romulus",       "23150072"),
     ]),
-    ("ParaKayVonh", [
+    ("Promp Pert", [
         ("Fishda",          "Figueroa, Michael Shinlee C.","24100148"),
         ("Batute",          "Valentino, Eric Ace S.",     "24100205"),
         ("Zue",             "Aquino, Justine D.",         "24100276"),
     ]),
-    ("Team Vonh", [
+    ("Doomsday", [
         ("Neo",             "Malnes, Arckiel Dominique G.","24100911"),
         ("swift",           "Castro, Rhonwell N.",        "24101105"),
-        ("Exia",            "Obiacoro, Jeremiah C.",      "24100233"),
+        ("Exia",            "Obiacoro, Jeremiah C.",      "22100233"),
     ]),
     ("Triad", [
         ("Primo",           "Fernandez, John Angelo Lawrence G.","24100009"),
