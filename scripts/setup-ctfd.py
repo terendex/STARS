@@ -61,14 +61,15 @@ PROFILES = {
     "sits": {
         "ctf_name": "SITS Capture The Flag Competition 2026",
         "ctf_description": "A 4-hour capture the flag competition. Made by Axel Jonas C. Tangalin.",
-        # Blue, so SITS is never mistaken for 2nd Star (dark), Classic (green)
-        # or the demo (purple).
-        "theme_color": "#1f5fa8",
+        # Near-black navy to match the CyberSiege logo. scripts/sits-branding.py
+        # adds the home-page banner and the Teams page once the teams exist.
+        "theme_color": "#0b1220",
         "home": PAGES["sits"],
         "configs": {"team_creation": "false", "team_disbanding": "disabled"},
         "demo_team": False,
-        # Not STARS-branded, so CTFd shows the name instead of the STARS logo.
-        "logo": False,
+        # The CyberSiege logo and cube favicon, not the STARS star.
+        "logo_path": "sits/branding/logo.png",
+        "icon_path": "sits/branding/favicon.png",
         "email_domain": "sits.invalid",
     },
     "demo": {
@@ -137,12 +138,13 @@ form = {
 }
 if profile["theme_color"]:
     form["theme_color"] = profile["theme_color"]
-branding = REPO / "branding"
 files = {}
 if profile.get("logo", True):
+    logo = REPO / profile.get("logo_path", "branding/logo.png")
+    icon = REPO / profile.get("icon_path", "branding/favicon.png")
     files = {
-        "ctf_logo": ("logo.png", (branding / "logo.png").read_bytes(), "image/png"),
-        "ctf_small_icon": ("favicon.png", (branding / "favicon.png").read_bytes(), "image/png"),
+        "ctf_logo": (logo.name, logo.read_bytes(), "image/png"),
+        "ctf_small_icon": (icon.name, icon.read_bytes(), "image/png"),
     }
 browser.post(f"{URL}/setup", data=form, files=files or None, timeout=60).raise_for_status()
 if browser.get(f"{URL}/admin/statistics", timeout=30, allow_redirects=False).status_code != 200:

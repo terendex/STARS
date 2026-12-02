@@ -17,6 +17,7 @@ CTFd is on `http://<host>:8300`, and the projector page is `http://localhost:800
 scripts\sits.ps1 setup      # first time only: the admin and the challenges
 scripts\sits.ps1 teams 15   # makes 15 teams of 3; logins go in sits\LOGINS.txt
 scripts\sits.ps1 start      # or the Start SITS CTF button
+scripts\sits.ps1 branding   # CyberSiege logo, navbar colour and Teams page (while running)
 scripts\sits.ps1 stop       # or Stop STARS; keeps accounts and scores
 scripts\sits.ps1 sync       # after editing a challenge.yml in sits\challenges
 ```
@@ -34,6 +35,7 @@ On Linux, use `bash scripts/sits.sh` with the same words, and open ports 8300, 8
 | `challenges/web/web-box/` | The web challenges' apps |
 | `challenges/crypto/make_files.py`, `challenges/forensics/make_files.py` | Make the downloads, and check each one can be solved |
 | `challenges/pwn/` | The pwn programs: C source in each `<name>/dist/`, the flag in `<name>/src/flag.txt` |
+| `branding/` | The CyberSiege event logo and the team logos, plus how the site uses them. See `branding/README.md`. |
 | `ANSWERS.md` | A step-by-step walkthrough of all 83 challenges, with the outputs a player sees. Organizers only. |
 
 The Pwn programs are the 8 from Scorpius, unchanged except for their flags, so their menus still mention stars. Return to Sender needs raw bytes, so it has no SSH gate: players use `nc` from a Linux challenge account, where `printf` builds the bytes.

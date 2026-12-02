@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "almar",
+    "name": "Almar and the Chipmunk",
+    "file": "teams/almar.png",
+    "bg": "#efe8d8",
+    "light": true
+  },
+  {
+    "slug": "astral1s",
+    "name": "ASTRAL1S",
+    "file": "teams/astral1s.png",
+    "bg": "#030102",
+    "light": false
+  },
+  {
+    "slug": "chatgepete",
+    "name": "Chatgepete",
+    "file": "teams/chatgepete.png",
+    "bg": "#ffffff",
+    "light": true
+  },
+  {
+    "slug": "fsociety",
+    "name": "FSOCIETY",
+    "file": "teams/fsociety.png",
+    "bg": "#000000",
+    "light": false
+  },
+  {
+    "slug": "mad",
+    "name": "MAD",
+    "file": "teams/mad.png",
+    "bg": "#000000",
+    "light": false
+  },
+  {
+    "slug": "promppert",
+    "name": "Promp Pert",
+    "file": "teams/promppert.png",
+    "bg": "#f4f4f4",
+    "light": true
+  },
+  {
+    "slug": "doomsday",
+    "name": "Doomsday",
+    "file": "teams/doomsday.png",
+    "bg": "#1e1d22",
+    "light": false
+  },
+  {
+    "slug": "triad",
+    "name": "Triad",
+    "file": "teams/triad.png",
+    "bg": "#000000",
+    "light": false
+  }
+]
