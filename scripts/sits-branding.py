@@ -56,12 +56,14 @@ TEAM_BLOCK = r'''<!-- sits-team:start -->
   if(!t) return;
   document.documentElement.style.setProperty("--theme-color", t.navbar||"#0b1220");
   if(document.getElementById("sits-teamband")) return;
-  var nav=document.querySelector("nav.navbar")||document.querySelector(".navbar")||document.querySelector("nav");
-  if(!nav||!nav.insertAdjacentElement) return;
   var d=document.createElement("div"); d.id="sits-teamband";
   d.style.setProperty("--sits-bg", t.light ? (t.bg||"#ffffff") : "transparent");
   d.innerHTML='<span class="sits-chip"><img alt="" src="'+t.logo+'"></span><span class="sits-tn">'+esc(init.teamName)+'</span>';
-  nav.insertAdjacentElement("afterend", d);
+  // The navbar is position:fixed, so put the band at the top of <main> (which is
+  // padded to clear the navbar) -- not after the navbar, where it hides behind it.
+  var main=document.querySelector("main")||document.querySelector("#content")||document.querySelector("[role=main]");
+  if(main){main.insertBefore(d, main.firstChild);}
+  else{var nav=document.querySelector("nav.navbar")||document.querySelector("nav"); if(nav&&nav.insertAdjacentElement){nav.insertAdjacentElement("afterend", d);}}
  }
  if(document.readyState!=="loading") go(); else document.addEventListener("DOMContentLoaded", go);
 })();</script>
