@@ -1,6 +1,6 @@
 # SITS Capture The Flag Competition 2026
 
-A separate, casual-themed 4-hour competition made by Axel Jonas C. Tangalin, with **83 challenges**. Flags look like `FLAG{...}`. Its challenges remix STARS's with new passwords, keys, files and flags, so players who did the orientations still have something to solve. It's aimed at beginners: every challenge was played by following only its description and hints. Its navbar is blue.
+A separate, casual-themed 2½-hour competition made by Axel Jonas C. Tangalin, with **83 challenges**. Flags look like `FLAG{...}`. Its challenges remix STARS's with new passwords, keys, files and flags, so players who did the orientations still have something to solve. It's aimed at beginners: every challenge was played by following only its description and hints. Its navbar is blue.
 
 | Category | Challenges | Where |
 |---|---|---|

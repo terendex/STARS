@@ -133,7 +133,7 @@ PAGES = {
     ),
     "sits": page(
         "SITS Capture The Flag Competition 2026",
-        "Log in with the account your organizer gave you, then open Challenges. You have 4 hours.",
+        "Log in with the account your organizer gave you, then open Challenges. You have 2 hours and 30 minutes.",
         [("Log in", "/login", "btn-primary"), ("Challenges", "/challenges", "btn-outline-secondary")],
         steps(
             "★ Easy challenges start at 30 points, ★★ Medium at 60, and ★★★ Hard at 100. Every time another "

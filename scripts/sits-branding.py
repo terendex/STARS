@@ -1,4 +1,4 @@
-"""Applies the SITS "CyberSiege" branding to a running CTFd: the CYBERSIEGE
+r"""Applies the SITS "CyberSiege" branding to a running CTFd: the CYBERSIEGE
 logo and favicon, the near-black navy navbar colour that matches the logo, a
 CYBERSIEGE banner on the home page, and a Teams page showing every team's logo.
 
@@ -22,6 +22,7 @@ import configparser
 import json
 import mimetypes
 import pathlib
+import re
 import sys
 
 import requests
@@ -32,6 +33,39 @@ from home_page import PAGES
 NAVY = "#0b1220"          # navbar + caption colour, matched to the logo's black
 ROOT = pathlib.Path.cwd()
 BRAND = ROOT / "branding"
+
+# Injected into theme_header: when a player is logged into a team, recolour the
+# navbar to that team's shade and show a slim team banner under it. __DATA__ is
+# replaced with the team map. Markers let a re-run swap it cleanly.
+TEAM_BLOCK = r'''<!-- sits-team:start -->
+<style>
+#sits-teamband{display:flex;align-items:center;gap:14px;justify-content:center;
+  padding:9px 16px;background:var(--theme-color);color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.14);}
+#sits-teamband .sits-chip{display:inline-flex;align-items:center;justify-content:center;
+  height:48px;min-width:48px;padding:4px 9px;border-radius:9px;background:var(--sits-bg,#0b1220);}
+#sits-teamband .sits-chip img{height:40px;width:auto;max-width:170px;object-fit:contain;display:block;}
+#sits-teamband .sits-tn{font-weight:700;letter-spacing:.4px;font-size:1.08rem;}
+</style>
+<script>window.SITS_TEAMS=__DATA__;</script>
+<script>(function(){
+ function norm(s){return (s||"").toLowerCase().replace(/[^a-z0-9]/g,"");}
+ function esc(s){return (s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+ function go(){
+  var init=window.init||{}, t=(window.SITS_TEAMS||{})[norm(init.teamName)];
+  if(!t) return;
+  document.documentElement.style.setProperty("--theme-color", t.navbar||"#0b1220");
+  if(document.getElementById("sits-teamband")) return;
+  var nav=document.querySelector("nav.navbar")||document.querySelector(".navbar")||document.querySelector("nav");
+  if(!nav||!nav.insertAdjacentElement) return;
+  var d=document.createElement("div"); d.id="sits-teamband";
+  d.style.setProperty("--sits-bg", t.light ? (t.bg||"#ffffff") : "transparent");
+  d.innerHTML='<span class="sits-chip"><img alt="" src="'+t.logo+'"></span><span class="sits-tn">'+esc(init.teamName)+'</span>';
+  nav.insertAdjacentElement("afterend", d);
+ }
+ if(document.readyState!=="loading") go(); else document.addEventListener("DOMContentLoaded", go);
+})();</script>
+<!-- sits-team:end -->'''
 
 config = configparser.ConfigParser()
 config.read(ROOT / ".ctf" / "config")
@@ -63,8 +97,12 @@ def every(path):
 
 
 def delete_files(names):
-    """Remove our own earlier uploads so a re-run doesn't pile up copies."""
-    for row in every("/files"):
+    """Remove our own earlier uploads so a re-run doesn't pile up copies.
+
+    /files isn't a paginated list endpoint, so it has no meta.pagination."""
+    reply = api.get(API + "/files", timeout=30)
+    reply.raise_for_status()
+    for row in reply.json()["data"]:
         if row.get("type") == "standard" and row["location"].rsplit("/", 1)[-1] in names:
             api.delete(f"{API}/files/{row['id']}", timeout=30)
 
@@ -110,8 +148,24 @@ for t in teams:
 print(f"Uploaded the logo, the favicon and {len(teams)} team logos.")
 
 # --- site config --------------------------------------------------------------
-call("PATCH", "/configs", {"theme_color": NAVY, "ctf_logo": logo_loc, "ctf_small_icon": icon_loc})
-print(f"Set the navbar logo, the favicon and the navbar colour ({NAVY}).")
+# The navbar colour lives in theme_header, a cached HTML snippet CTFd builds at
+# setup, not only in theme_color -- so update both, or the bar keeps its old
+# colour. Preserve any other header HTML an admin may have added.
+header = call("GET", "/configs/theme_header")["value"] or ""
+if "--theme-color:" in header:
+    header = re.sub(r"(--theme-color:\s*)#[0-9a-fA-F]{3,6}", r"\g<1>" + NAVY, header)
+else:
+    header = (f'<style id="theme-color">\n:root {{--theme-color: {NAVY};}}\n'
+              ".navbar{background-color: var(--theme-color) !important;}\n"
+              ".jumbotron{background-color: var(--theme-color) !important;}\n</style>")
+# Per-team navbar colour + banner. Replace any previous block (between markers).
+team_map = {norm(t["name"]): {"navbar": t["navbar"], "bg": t["bg"], "light": t["light"],
+                              "logo": "/files/" + t["loc"]} for t in teams}
+header = re.sub(r"<!-- sits-team:start -->.*?<!-- sits-team:end -->", "", header, flags=re.S).rstrip()
+header += "\n" + TEAM_BLOCK.replace("__DATA__", json.dumps(team_map))
+call("PATCH", "/configs", {"theme_color": NAVY, "theme_header": header,
+                           "ctf_logo": logo_loc, "ctf_small_icon": icon_loc})
+print(f"Set the logo, favicon, navbar colour ({NAVY}) and per-team header/banner.")
 
 # --- home page: CYBERSIEGE banner above the usual guide ------------------------
 banner = (

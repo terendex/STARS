@@ -60,12 +60,16 @@ PROFILES = {
     },
     "sits": {
         "ctf_name": "SITS Capture The Flag Competition 2026",
-        "ctf_description": "A 4-hour capture the flag competition. Made by Axel Jonas C. Tangalin.",
+        "ctf_description": "A 2½-hour capture the flag competition. Made by Axel Jonas C. Tangalin.",
         # Near-black navy to match the CyberSiege logo. scripts/sits-branding.py
         # adds the home-page banner and the Teams page once the teams exist.
         "theme_color": "#0b1220",
         "home": PAGES["sits"],
-        "configs": {"team_creation": "false", "team_disbanding": "disabled"},
+        # stars_timer_duration: the Mission Clock's default length, 2h30m (9000s),
+        # so the organizer starts from the event's length, not the plugin's 1-hour
+        # fallback. It's only the pre-filled length until the clock is first started.
+        "configs": {"team_creation": "false", "team_disbanding": "disabled",
+                    "stars_timer_duration": "9000"},
         "demo_team": False,
         # The CyberSiege logo and cube favicon, not the STARS star.
         "logo_path": "sits/branding/logo.png",

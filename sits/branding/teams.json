@@ -4,55 +4,71 @@
     "name": "Almar and the Chipmunk",
     "file": "teams/almar.png",
     "bg": "#efe8d8",
-    "light": true
+    "light": true,
+    "color": "#2f7fd6",
+    "navbar": "#1e4f87"
   },
   {
     "slug": "astral1s",
     "name": "ASTRAL1S",
     "file": "teams/astral1s.png",
-    "bg": "#030102",
-    "light": false
+    "bg": "#0b1220",
+    "light": false,
+    "color": "#a83a63",
+    "navbar": "#5e1a39"
   },
   {
     "slug": "chatgepete",
     "name": "Chatgepete",
     "file": "teams/chatgepete.png",
     "bg": "#ffffff",
-    "light": true
+    "light": true,
+    "color": "#19c39c",
+    "navbar": "#0f6b58"
   },
   {
     "slug": "fsociety",
     "name": "FSOCIETY",
     "file": "teams/fsociety.png",
-    "bg": "#000000",
-    "light": false
+    "bg": "#0b1220",
+    "light": false,
+    "color": "#cf2b2b",
+    "navbar": "#7c1d1d"
   },
   {
     "slug": "mad",
     "name": "MAD",
     "file": "teams/mad.png",
-    "bg": "#000000",
-    "light": false
+    "bg": "#0b1220",
+    "light": false,
+    "color": "#f4a62a",
+    "navbar": "#934711"
   },
   {
     "slug": "promppert",
     "name": "Promp Pert",
     "file": "teams/promppert.png",
     "bg": "#f4f4f4",
-    "light": true
+    "light": true,
+    "color": "#f2c044",
+    "navbar": "#7a5a12"
   },
   {
     "slug": "doomsday",
     "name": "Doomsday",
     "file": "teams/doomsday.png",
-    "bg": "#1e1d22",
-    "light": false
+    "bg": "#0b1220",
+    "light": false,
+    "color": "#cfe312",
+    "navbar": "#4f5a10"
   },
   {
     "slug": "triad",
     "name": "Triad",
     "file": "teams/triad.png",
-    "bg": "#000000",
-    "light": false
+    "bg": "#0b1220",
+    "light": false,
+    "color": "#7a68d6",
+    "navbar": "#342a63"
   }
 ]
