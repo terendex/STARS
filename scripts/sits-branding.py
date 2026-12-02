@@ -39,13 +39,13 @@ BRAND = ROOT / "branding"
 # replaced with the team map. Markers let a re-run swap it cleanly.
 TEAM_BLOCK = r'''<!-- sits-team:start -->
 <style>
-#sits-teamband{display:flex;align-items:center;gap:14px;justify-content:center;
-  padding:9px 16px;background:var(--theme-color);color:#fff;
+#sits-teamband{display:flex;align-items:center;gap:26px;justify-content:center;
+  padding:20px;background:var(--theme-color);color:#fff;
   border-bottom:1px solid rgba(255,255,255,.14);}
 #sits-teamband .sits-chip{display:inline-flex;align-items:center;justify-content:center;
-  height:48px;min-width:48px;padding:4px 9px;border-radius:9px;background:var(--sits-bg,#0b1220);}
-#sits-teamband .sits-chip img{height:40px;width:auto;max-width:170px;object-fit:contain;display:block;}
-#sits-teamband .sits-tn{font-weight:700;letter-spacing:.4px;font-size:1.08rem;}
+  height:150px;min-width:150px;padding:10px 24px;border-radius:16px;background:var(--sits-bg,#0b1220);}
+#sits-teamband .sits-chip img{height:134px;width:auto;max-width:600px;object-fit:contain;display:block;}
+#sits-teamband .sits-tn{font-weight:700;letter-spacing:.4px;font-size:2.1rem;}
 </style>
 <script>window.SITS_TEAMS=__DATA__;</script>
 <script>(function(){
